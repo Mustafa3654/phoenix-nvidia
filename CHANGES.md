@@ -1,0 +1,28 @@
+# What is new in Phoenix
+
+Phoenix is a modified version of earlier open-source work, first changed on 2026-12-04 ([credits](CREDITS.md)).
+
+## New switches (2026-12-04)
+
+All are off unless set. `Play-Phoenix.cmd` sets the ones marked with a star.
+
+| Switch | What it does | Code |
+|---|---|---|
+| `PHOENIX_STEP_CAP_MS=125` * | Below 15 frames a second the game ran in slow motion. This lets one frame move game time further, so it runs at normal speed down to 8. Physics steps get longer too. | `phoenix-loader/src/step_cap.rs` |
+| `PHOENIX_BINDINGS_DRIVING=<file>` * | A second set of keys that counts only while driving. | `phoenix-hle/src/modules/mnk.rs`, `gameinput.rs` |
+| `PHOENIX_WINDOW_TITLE=<text>` * | The name in the game window's border. | `phoenix-gpu/src/host.rs` |
+| `PHOENIX_TEXTURE_SWAP=<folder>` | Shows your own picture in place of a texture, matched by its size and hash. | `phoenix-gpu/src/texture.rs` |
+| `PHOENIX_AMBIENT_FLOOR=<light>` | A least light everywhere. **Leave it off:** at 3 it made nights and rooms look flat. | `phoenix-gpu/src/ambient.rs` |
+
+With `PHOENIX_BINDINGS_ONLY=1` the mouse's side buttons now press what the key file gives
+them, and so does the wheel while aiming on foot.
+
+## Changed (2026-12-04)
+
+- The name Phoenix, with its own logo and icon.
+- The F1 menu is new: five sections (Graphics, Speed, Lighting, Screen, Tools) down the left side, only the settings
+  a player has a use for, and plainer names. The others, Controls and the key bindings among them, still work from
+  `phoenix-settings.txt` and the `bindings` files. The F3 panel and the shader window have the same colours.
+- The check for a newer version asks Phoenix's releases.
+- New: `Play-Phoenix.cmd`, `scripts/play-phoenix.ps1`, `scripts/build-release.ps1`, `controls/`,
+  `tools/make_logo.py`, and the documents in the main folder.

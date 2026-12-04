@@ -1,0 +1,492 @@
+# Credits
+
+**Phoenix is made by [Mustafa3654](https://github.com/Mustafa3654).**
+
+It is a modified version of [Darner](https://git.gtahub.st/TrustNo1/Darner) (GPL-3.0-or-later), changed since 2026-12-04.
+
+## Projects
+
+- **[foxhound](https://github.com/readmet3xt-lab/foxhound)** by
+  readmet3xt-lab: the base of this fork since 2026-11-26, and through it:
+- **VIctory** by Marvisak and its
+  contributors: the loader, the runtime services, the Direct3D 12 back end and
+  the shader recompiler.
+- **fxceless/victory-fork**,
+  **avatarmanz/VIctory-7900XTX**,
+  **codec-d/cool_fox**,
+  **DexNom/VIctory**,
+  **Belobug/VIctory-Belobug-AMD**
+  and the others foxhound's README names.
+- Everyone who sent pull requests to this project: they are named
+  [below](#everyone).
+- Testing save sharing (F1 > EXPORT SAVE / IMPORT SAVE) with their own saves:
+  [DueTonight](https://github.com/DueTonight) and
+  [mikan123pro](https://github.com/mikan123pro).
+- Third-party work inside the source, each credited in the file that uses it:
+  - **FFmpeg** (LGPL-2.1-or-later): the XMA frame decoder follows `wmaprodec.c`, and its
+    tables are converted from `wmaprodata.h` (`crates/phoenix-formats/src/xma.rs`,
+    `xma/tables.rs`).
+  - **Mesa** (MIT; opcode names Copyright (c) 2018 Valve Corporation) and **AMD addrlib**
+    (MIT): GFX10 opcode names and texture address layouts
+    (`crates/phoenix-shader/src/gfx10/opcodes.rs`, `crates/phoenix-formats/src/texture.rs`).
+  - **Xbox2Windows** (MIT): BC2 format constants
+    (`crates/phoenix-formats/src/bcpack_bc2_tables.rs`).
+  - **XCL** (github.com/ivall/xcl, GPL-2.0-only): the decoder and emulation of
+    console-only CPU instructions (`crates/phoenix-loader/src/console_insn.rs`,
+    `console_insn_decode.rs`). GPL-2.0-only code does not combine with this project's
+    GPL-3.0-or-later licence: this part is to be replaced with code written from the
+    CPU maker's manuals, or removed.
+- NVIDIA Streamline, DLSS and Reflex are NVIDIA's; they are loaded at run time
+  from a folder you supply.
+- Much of this fork's code was written with
+  [Claude Code](https://claude.com/claude-code).
+
+## Everyone
+
+The graphics-heap twin, the 256-byte constant buffers and the conditional flag stores come from a contributor's performance fork (the "scarlett" branch, 2026-12-02).
+
+- 0x4e454f
+- 0xkn0wh3r3
+- 101Leafy
+- 1mosce
+- 73N1X
+- 9hvn9yt2vk-netizen
+- a
+- Abdellah K.
+- abilliontokens
+- Abolfazl Montazer
+- ACSchafer
+- adam
+- Adamit0
+- adelmosabba
+- adhd-speed
+- Advait Palve
+- adwen-007
+- Afutuga
+- AgneyaK
+- Ahyildiz
+- aidanthehorrible
+- AlanQiang0418
+- ALeCs1080
+- alessiodeia
+- Alex Pogorov
+- Alilou92
+- Alxspb
+- Andrea Casale
+- Andrew Song
+- andrewpozdnakov7-jpg
+- Andreww2009
+- AnoHunted
+- armin
+- ArnoX5
+- artor410
+- ashrafsdrop
+- AsterionXeity
+- aventureroestelar-source
+- AwkGrep256
+- Aws
+- Babu Akhil
+- BackseatDrivers-Unbound
+- BaggyALPHA
+- ballsimulation
+- banaanpapa
+- Barbital11111
+- BastienRdz
+- BE29ZZ
+- bigboss22869
+- Bionov
+- Biskwit
+- BlackBookOfficial
+- Blitzball996
+- Bloxive
+- Bora Sevim
+- borntofrag
+- Brazzo978
+- broccolize
+- brucegrapes
+- Bruno Magalhães
+- Burak Bayraktaroglu
+- burgmarcos
+- bvtterbroot
+- cadfan
+- cafeoh
+- Caillou
+- Calvix2k
+- Cannnabis
+- cansevenhalim0-ui
+- Capt-Speed
+- Carlos Sant'Anna
+- cccw
+- CDworks-Design
+- chaseb64
+- Chris James
+- Claude
+- cnuonr
+- codec_d
+- Coder629nx
+- Codex
+- Codex Assistant
+- compaccount1-coder
+- cosminn1337
+- CowboyBingus
+- CristianCiubancan
+- Cuon7
+- CuteBooty
+- cwWwWwW
+- cxccxc
+- cxchhh
+- CyberCroissant
+- Czer0xx
+- Damokles2
+- danielibabet
+- Darner contributor
+- Darner performance research
+- darner-4060
+- darner-contributor
+- Darnerwillbeours222
+- Dathinel
+- David Palacios
+- Davide
+- dcastell1
+- Demos974
+- Denkiyaa
+- DenseCow
+- derkoch1337
+- Devin
+- DexNom
+- dheerajc8073
+- Diego
+- Diego Casares
+- DiosET3RN0
+- ditugapt
+- divyeshganta
+- DocBlack89
+- Dominik Fuchs
+- DoubleD17
+- dsh38
+- duckey-dev
+- DueTonight
+- Duff
+- DuskyProjects
+- dys
+- dyshay
+- EatCodeSleep2
+- Eduardo Bertozzi
+- Eduardo Oliveira
+- egehan9129
+- eipastel
+- Electricrocks
+- ElectroBroskie
+- Elijah Rosen
+- elsi06
+- Enzo Souza Duarte
+- erax4193
+- Erwan Leboucher
+- Escarribur
+- EspressU
+- Ethan Anderson
+- Exorion
+- FaLLenSkiLL
+- Fama Roman
+- fever308
+- FIocker
+- flav
+- Fleurrenza
+- fluffyflattershy-afk
+- fox-5090
+- fromrivertothesea
+- fuzeofficial
+- fxceless
+- g25367329-alt
+- Gabriele Cabrini
+- GANESH.G R
+- Gauss999
+- Gaussian
+- gertvw23
+- ghptc
+- Gilles
+- gilmar-sales
+- gilmarcs
+- Giuseppe Rainone
+- GraVI
+- grosterr
+- HailLucifer666
+- Hamody47YT
+- Harnoor Singh
+- harrisotiropoulos-jpg
+- hatch
+- henriazz10
+- Henrique Bueno
+- heresfilly09
+- Hermes Agent
+- heromike405-arch
+- hingeowl
+- holoslicer
+- hophaver
+- HQasper
+- hussainmussa
+- iBooM72
+- icdmkg2
+- ifBars
+- igoroliveiradevv
+- illuminatedfellow
+- imjustprism
+- Indy2l
+- invismann
+- IRennie74
+- IridiumLotus
+- iridiumlotus
+- IronMan
+- isgti07-hub
+- ismailchaka1
+- ItsMK1
+- itsRevela
+- Jake
+- James
+- JARVIX
+- jaschinski97-ops
+- JCreecher
+- Jeremy Goldberg
+- Jeremy Ruiz
+- Jesper-Andersson
+- jhon17parizotto-byte
+- Jineggegg
+- JoeY54
+- joeypercia
+- John
+- Jonathan
+- Jose
+- JRamos1993
+- JuanF007
+- julio
+- justrealyme
+- k0ma
+- Kajcsi
+- kc01-8
+- KelvinSilvaDev
+- Kenzi
+- Keshav Bihani
+- kewb
+- Kikoarl
+- kkrlock
+- KoLolX3
+- kp
+- krofty
+- Kyle Soderlund
+- L-696
+- lameloball2813-ui
+- LaunchDoesntCode
+- ldanyyl
+- Leonardo Capitani Pansonato
+- LF2000 Builder
+- Local engineering
+- Local Test
+- lordon1a
+- Louis Faust
+- Luca121
+- LucaruluDev
+- Lucas Caldeira
+- LUIS LARIOS
+- Luiz Gustavo Benicio Neves
+- Luiz Neves
+- Luiz Otavio Mello de Campos
+- Lyrnc
+- M4gnif1cus
+- Maledetto
+- Manley.B
+- Manuel Pérez
+- Maraco91
+- marquezini
+- marquezlale-creator
+- Marvis
+- masteraapjes
+- Mateo
+- Mateus Biegalski
+- Matheus
+- mattiolocoding
+- mdrzn
+- MeckeDev
+- Mehmet Can Özcan
+- Melow-code
+- meower
+- Mericas77
+- mgunes1311-lab
+- Michael Strassburger
+- Mikael Järvinen
+- mikan123pro
+- mikey
+- mint17
+- Mit1123
+- mizzied
+- MMaddoux
+- moe-miau
+- MrSquirrel489
+- mstrmoos
+- Mumogg
+- Murillo Jorge Nóbrega de Melo
+- nathanbzrr
+- Nazzgy
+- NemesisDawn
+- Nick Bell
+- nidea1
+- nino-exe
+- Nixitov
+- noahp
+- Noelmo Melo
+- Noname0202
+- Nosheboo
+- Nostyxx
+- NotADonky43
+- NotGomenesai
+- notquiteog
+- NuraadGit
+- nyxctura
+- oddiums
+- OGShotz
+- Omeya Sawant
+- Ondra97
+- openragee
+- P2GR
+- Paul Hachmang
+- Pedro Castro
+- Pedro Fortunato
+- pes7
+- Peter Großmann
+- pgm1207
+- pharos-off
+- Pierrespeick
+- Pietro
+- popsterrs
+- Pototoooo
+- psttt432454
+- PsyloZ
+- qlfu
+- qramiq
+- quaternion
+- r4.
+- Rafa7046
+- raffclar
+- RanoGames
+- Rayane Daoudi
+- RB-404
+- readmet3xt-lab
+- regiumlepidi
+- Remag501
+- remijn
+- Richard
+- Robbie Groenewoudt
+- robzombie91
+- RVZO6
+- Sadounet01
+- Saitken91
+- saltdam36
+- sansj24k
+- Santiago Quiceno Puerta
+- Saul5662
+- sdelectron
+- seabed-dev
+- Sebastian
+- Sebastian Kondratowicz
+- ShalakZ
+- sharan104
+- Shawn
+- shreezzz
+- shym_v
+- simbaui4life
+- Sinan Mutlu
+- SkivHisink
+- sklzygit
+- SlopComp
+- slyde
+- SmallDevBigNothing
+- smolpupperino
+- spacede
+- spk
+- spook40
+- Starchaser1024
+- Stas Darevskiy
+- steven-seagull27
+- superboynick
+- superhero-520
+- Surendher R
+- T1bolus
+- t90
+- tedin7
+- Tex
+- TG0000
+- tharun-37
+- thatb1end
+- thatblend
+- The-DarkMatter
+- Theconesfm
+- TheDarkDnKTv
+- theOleksiyHoncharov
+- TheOriginalF
+- ThePerfomance
+- thesubtleties
+- Thomas Askharoun
+- Tigran Zhampeissov
+- tikD1337
+- timorjay
+- Togicx
+- Tolko
+- Travis Johnson
+- tribbedev
+- Trillazill
+- Tristan1019-user
+- trustno1-code
+- trustno1-coder
+- tupacfan04
+- txmazing
+- tyr0nsur
+- uiliannn
+- unueberlegt
+- upipibi
+- usehoplite[bot]
+- Vanthys
+- Vax
+- VI Personal
+- vilanxVI
+- vilaris
+- viper-community
+- VIREX
+- Vladimir
+- Vladislav
+- vvzxcvv
+- Vyacheslav Venglovsky
+- Walid ben miled
+- Walking Sim Game
+- warmooff-ops
+- Wazzabeee
+- whoalin1
+- wike1701
+- Wiktorxd-1
+- wish131400
+- wrq2007
+- wzl271
+- Xiaobonor
+- xiepeixuan
+- xrobau
+- xss3009
+- xteral67
+- Yaekai
+- yanggx98
+- yeedgrthfgv
+- Yorivel
+- Yoruiopz
+- Yoshi-233
+- YounesAH15
+- Your Name
+- Your Name Here
+- Yuanzer
+- yujqitm
+- Yumaste
+- Yusuf Al-Khawaldeh
+- Yve
+- ZazaJr24
+- ZBZD-p
+- zicrwang
+- 李雨峰
+- 王锐琪
+- 给伊莉雅补魔
+- 蜃晞芒
