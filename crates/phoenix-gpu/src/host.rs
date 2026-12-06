@@ -8930,6 +8930,7 @@ pub use menu::{settings_pad_capture, settings_pad_key};
 pub(crate) use menu::{followed as followed_link, merged_settings, presets as menu_presets, rows as menu_rows, settings_file, write_whole};
 mod pace;
 mod low_commit;
+pub(crate) mod lows;
 mod panel;
 mod overlay;
 mod specs;
@@ -19334,6 +19335,7 @@ impl Meter {
         }
         self.intervals.push(elapsed_frame.as_secs_f32() * 1000.0);
         crate::hot::presented(elapsed_frame.as_secs_f32() * 1000.0);
+        lows::frame(elapsed_frame.as_secs_f32() * 1000.0);
         self.last = now;
         let elapsed = self.since.elapsed();
         if elapsed < std::time::Duration::from_secs(1) {

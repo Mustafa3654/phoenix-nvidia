@@ -18,6 +18,12 @@ All are off unless set. `Play-Phoenix.cmd` sets the ones marked with a star.
 With `PHOENIX_BINDINGS_ONLY=1` the mouse's side buttons now press what the key file gives
 them, and so does the wheel while aiming on foot.
 
+## New in the F3 panel (2026-12-06)
+
+- **1% / 0.1% LOW:** the frame rate of the slowest 1% and 0.1% of the last 1,000 frames, which an average hides.
+- **FREEZES:** how many frames took a quarter of a second or more since the world was drawn, and the longest. Each
+  one is also a `freeze:` line in the log. Code: `phoenix-gpu/src/host/lows.rs`.
+
 ## Changed (2026-12-04)
 
 - The name Phoenix, with its own logo and icon.

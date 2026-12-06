@@ -307,7 +307,7 @@ enum Kind {
 /// The stats panel's width at 100%, and the most rows it shows (every part on): rows of a
 /// name and a number, rows of smaller text, and lines between parts.
 const STATS_WIDTH: u32 = 264;
-const STATS_MOST: (u32, u32, u32) = (21, 7, 7);
+const STATS_MOST: (u32, u32, u32) = (23, 7, 7);
 /// The most bars under the graphs ([`below`]).
 const BARS: u32 = 2;
 
@@ -608,6 +608,25 @@ struct Numbers {
     rays: (&'static str, bool),
     /// The PC's parts (`specs.rs`).
     specs: Vec<String>,
+    /// The 1% and 0.1% lows and the freezes (`super::lows`).
+    lows: super::lows::Lows,
+}
+
+/// The 1% and 0.1% lows, in frames a second.
+fn lows_text(lows: &super::lows::Lows) -> String {
+    match (lows.one, lows.tenth) {
+        (Some(one), Some(tenth)) => format!("{one:.1} / {tenth:.1} FPS"),
+        _ => "-".to_owned(),
+    }
+}
+
+/// The freezes since the world was drawn, and the longest; amber once there is one.
+fn freezes_row(lows: &super::lows::Lows) -> StatRow {
+    if lows.freezes == 0 {
+        return metric("panel.metric.freezes", "0".to_owned(), theme::MUTED);
+    }
+    let value = tr_format("panel.freezes.longest", &[&lows.freezes, &format!("{:.1}", f64::from(lows.longest_ms) / 1e3)]);
+    metric("panel.metric.freezes", value, theme::AMBER)
 }
 
 /// The rows: the parts shown, top to bottom, a line between two of them.
@@ -624,6 +643,8 @@ fn rows(n: &Numbers, parts: Parts) -> Vec<StatRow> {
             StatRow::Metric { label: tr("panel.metric.fps").to_owned(), value: format!("{fps:.1}"), color: theme::FLAME, bold: true, small: false },
             metric("panel.metric.frame_time", format!("{ms:.1} MS"), theme::TEXT),
             metric("panel.metric.longest_frame", format!("{:.0} MS", n.worst), theme::MUTED),
+            metric("panel.metric.lows", lows_text(&n.lows), theme::TEXT),
+            freezes_row(&n.lows),
         ]);
     }
     if parts.game {
@@ -763,6 +784,7 @@ fn numbers(c: [f64; COUNTERS], ms: f64, worst: f64, cost: f64, pc: Pc, output: (
         hdr: crate::host::hdr_display_info().filter(|_| super::hdr_active()).map(|[_, max, _]| max.round() as u32),
         rays,
         specs: if parts.specs { super::specs::lines(host, COLUMNS as usize) } else { Vec::new() },
+        lows: super::lows::now(),
     }
 }
 
@@ -2006,6 +2028,7 @@ mod tests {
             hdr: Some(400),
             rays: ("panel.ray_tracing.hardware", true),
             specs: vec!["W".repeat(COLUMNS as usize + 5); 4],
+            lows: super::super::lows::Lows { one: Some(999.9), tenth: Some(999.9), freezes: 99_999, longest_ms: 999_999 },
         }
     }
 
@@ -2029,7 +2052,7 @@ mod tests {
                 .collect()
         };
         assert!(labels(NONE).is_empty());
-        assert_eq!(labels(Parts { fps: true, ..NONE }), ["FPS", "FRAME TIME", "SLOWEST FRAME"]);
+        assert_eq!(labels(Parts { fps: true, ..NONE }), ["FPS", "FRAME TIME", "SLOWEST FRAME", "1% / 0.1% LOW", "FREEZES"]);
         assert_eq!(labels(Parts { game: true, ..NONE }), ["CONSOLE", "BUILD"]);
         assert_eq!(labels(Parts { picture: true, ..NONE }), ["DRAWN AT", "SHOWN AT", "DLSS", "FRAME GEN 6X", "RAY TRACING"]);
         assert_eq!(labels(Parts { gpu: true, ..NONE }), ["GPU BUSY", "WAIT FOR GPU", "DRAWS", "DROPPED"]);
@@ -2046,7 +2069,7 @@ mod tests {
         assert_eq!(labels(Parts { cpu: true, ..NONE }), ["CPU GAME", "CPU PC", "FREE RAM", "RAM + PAGE FILE LEFT", "SHADERS"]);
         assert_eq!(labels(Parts { specs: true, ..NONE }), ["LINE 40"; 4]);
         assert_eq!(labels(Parts { cost: true, ..NONE }), ["THIS PANEL"]);
-        assert_eq!(labels(Parts { fps: true, cost: true, ..NONE }), ["FPS", "FRAME TIME", "SLOWEST FRAME", "-", "THIS PANEL"]);
+        assert_eq!(labels(Parts { fps: true, cost: true, ..NONE }), ["FPS", "FRAME TIME", "SLOWEST FRAME", "1% / 0.1% LOW", "FREEZES", "-", "THIS PANEL"]);
         let all = labels(ALL);
         assert_eq!(all.iter().filter(|l| *l == "-").count(), 7);
         assert!(all.first().is_some_and(|l| l != "-") && all.last().is_some_and(|l| l != "-"));
@@ -2488,6 +2511,7 @@ mod tests {
             framegen: generated(27.5, crate::streamline::FramegenReading::Dlss(Some(2))),
             hdr: None,
             rays: ("panel.ray_tracing.off", false),
+            lows: super::super::lows::Lows { one: Some(14.2), tenth: Some(3.9), freezes: 2, longest_ms: 1800 },
             specs: ["CPU AMD RYZEN 7 7800X3D 8-CORE", "CPU 4.85 GHZ  16 THREADS", "RAM 32 GB  6000 MT/S  2 STICKS", "GPU GEFORCE RTX 5070  12 GB"].map(str::to_owned).to_vec(),
             ..fullest()
         };

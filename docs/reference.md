@@ -123,7 +123,7 @@ input gets slightly more delay.
 | --- | --- | --- | --- |
 | **STATS PANEL (F3)** | OFF, ON | **OFF** | The panel of numbers in the top corner. |
 | **SEE-THROUGH** | OFF (SOLID), 25%, 50%, 75% | **OFF (SOLID)** | How much of the game shows through the panel's background. The text stays solid. |
-| **FPS AND FRAME TIME** | SHOWN, HIDDEN | **SHOWN** | Frames per second, how long a frame takes, and the longest recent frame (stutters show up there). |
+| **FPS AND FRAME TIME** | SHOWN, HIDDEN | **SHOWN** | Frames per second, how long a frame takes, and the longest recent frame (stutters show up there). **1% / 0.1% LOW**: the frame rate of the slowest 1% and 0.1% of the last 1,000 frames. **FREEZES**: how many frames took a quarter of a second or more since the world was drawn, and the longest; each one is also a `freeze:` line in the log. |
 | **CONSOLE AND BUILD** | SHOWN, HIDDEN | **SHOWN** | Which console the game runs as, and which build of this program. |
 | **RESOLUTION, DLSS, RAYS** | SHOWN, HIDDEN | **SHOWN** | The size drawn and shown, DLSS and its model, frame generation, and which ray tracing runs. |
 | **GPU TIME AND DRAWS** | SHOWN, HIDDEN | **SHOWN** | How long the card works on a frame, and how long the game waits for it. A busy GPU means the card limits your fps. Also draws per frame, and draws skipped. |

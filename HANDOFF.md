@@ -2,7 +2,7 @@
 
 Where the work stands, for the next person or coding agent. Read [AGENTS.md](AGENTS.md) first.
 
-**Updated:** 2026-12-04
+**Updated:** 2026-12-06
 
 ## Goal
 
@@ -83,6 +83,9 @@ made by frame generation do not count.
 
 Newest first.
 
+- **2026-12-06:** F3 shows **1% / 0.1% LOW** and **FREEZES** (frames of 250 ms or more after the world is drawn, with
+  the longest; each one is a `phoenix_gpu::lows` line in the log). `crates/phoenix-gpu/src/host/lows.rs`, fed by the
+  frame meter. Only shows numbers. Not yet seen in a play.
 - **2026-12-06:** F1 > Graphics > World Detail. LIGHT turns on the game's own lower detail settings at load
   (`crates/phoenix-loader/src/detail.rs`, from JustCity): 15.7 to 20.1 and 16.4 to 19.6 fps in the same view, draws down by
   a third. Default FULL. Not yet tested in a long play.
