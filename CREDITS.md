@@ -8,6 +8,9 @@ It is a modified version of [Darner](https://git.gtahub.st/TrustNo1/Darner) (GPL
 
 - **[JustCity](https://github.com/JustNowaa/JustCity)** by JustNowaa: the game's own detail settings at load
   (`crates/phoenix-loader/src/detail.rs`, F1 > Graphics > World Detail).
+- **[larp](https://github.com/gamingwithhomie/larp)** by gamingwithhomie: where the game keeps its own graphics
+  settings and how a change reaches it, and the detour helper (`crates/phoenix-loader/src/game_settings.rs`,
+  `detour.rs`, F1 > Detail).
 - **[foxhound](https://github.com/readmet3xt-lab/foxhound)** by
   readmet3xt-lab: the base of this fork since 2026-11-26, and through it:
 - **VIctory** by Marvisak and its

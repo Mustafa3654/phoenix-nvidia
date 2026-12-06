@@ -912,6 +912,10 @@ pub fn run(
         let size = image.info().size_of_image as usize;
         // SAFETY: the image stays mapped and nothing of it has run yet.
         unsafe { phoenix_loader::detail::apply_asked(image.base(), size) };
+        // F1's DETAIL page: the game's own graphics settings, each at its own level
+        // (`phoenix_loader::game_settings`; places from larp, github.com/gamingwithhomie/larp).
+        // SAFETY: as above.
+        unsafe { phoenix_loader::game_settings::install(image.base(), size) };
     }
     if !execute {
         println!("not executing (pass --execute to start the title)");

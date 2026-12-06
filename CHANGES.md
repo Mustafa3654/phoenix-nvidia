@@ -18,6 +18,12 @@ All are off unless set. `Play-Phoenix.cmd` sets the ones marked with a star.
 With `PHOENIX_BINDINGS_ONLY=1` the mouse's side buttons now press what the key file gives
 them, and so does the wheel while aiming on foot.
 
+## New in F1: the DETAIL page (2026-12-06)
+
+The game's own graphics settings, each on its own (68 rows: shadows, light, distances, textures, water), 55 of
+them changing while you play. Every row starts at GAME'S OWN. Switches `PHOENIX_GAME_*`; code
+`phoenix-loader/src/game_settings.rs`, places from [larp](https://github.com/gamingwithhomie/larp).
+
 ## New in the F3 panel (2026-12-06)
 
 - **1% / 0.1% LOW:** the frame rate of the slowest 1% and 0.1% of the last 1,000 frames, which an average hides.

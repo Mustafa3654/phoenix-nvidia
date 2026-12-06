@@ -83,6 +83,12 @@ made by frame generation do not count.
 
 Newest first.
 
+- **2026-12-06:** F1 > DETAIL: the game's own graphics settings, 68 rows, 55 live
+  (`crates/phoenix-loader/src/game_settings.rs`, hooks on the game's settings apply and its update's condition;
+  places from larp). Tests pass. In the game
+  (copy of the saves) the game took every value at its first apply; 15 lower values (shadows, light, fog,
+  reflections, water, lod 0.5): 15.2 and 15.1 fps against 15.3 and 15.7, draws not fewer (the views drifted). No
+  gain measured. Live changes not yet tried in a play.
 - **2026-12-06:** F3 shows **1% / 0.1% LOW** and **FREEZES** (frames of 250 ms or more after the world is drawn, with
   the longest; each one is a `phoenix_gpu::lows` line in the log). `crates/phoenix-gpu/src/host/lows.rs`, fed by the
   frame meter. Only shows numbers. Not yet seen in a play.

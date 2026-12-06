@@ -209,6 +209,7 @@ fn page_of(var: &str) -> &'static str {
         "PHOENIX_AMBIENT" | "PHOENIX_SHADOW_LIFT" | "PHOENIX_AMBIENT_SPECULAR" | "PHOENIX_AMBIENT_AIR" | "PHOENIX_WATER_LIGHT" => "lighting",
         "PHOENIX_FULLSCREEN" | "PHOENIX_HDR" | "PHOENIX_FPS_LINE" | HUD_SIDE | "PHOENIX_PANEL" | "PHOENIX_PANEL_SEE" | "PHOENIX_ADVISOR" | LANGUAGE => "display",
         ADAPTER => "tools",
+        v if v.starts_with("PHOENIX_GAME_") => "detail",
         _ => "hidden",
     }
 }
@@ -498,7 +499,7 @@ const ITEMS: &[Item] = &[
     // after that makes it CUSTOM.
     Item { var: PRESET, label: "menu.setting.presets", values: &[("custom", "menu.option.presets.custom"), ("ultra", "menu.option.presets.ultra"), ("low", "menu.option.presets.low"), ("medium", "menu.option.presets.medium"), ("high", "menu.option.presets.high"), ("veryhigh", "menu.option.presets.veryhigh"), ("max", "menu.option.presets.max")], live: false },
     // Which rows are shown under it (`page_of`).
-    Item { var: PAGE, label: "menu.setting.page", values: &[("picture", "menu.page.picture"), ("framegen", "menu.page.framegen"), ("lighting", "menu.page.lighting"), ("display", "menu.page.display"), ("tools", "menu.page.tools")], live: false },
+    Item { var: PAGE, label: "menu.setting.page", values: &[("picture", "menu.page.picture"), ("detail", "menu.page.detail"), ("framegen", "menu.page.framegen"), ("lighting", "menu.page.lighting"), ("display", "menu.page.display"), ("tools", "menu.page.tools")], live: false },
     Item { var: "PHOENIX_MENU_CONSOLE", label: "menu.setting.console", values: &[("series-x", "menu.option.console.series_x"), ("series-s", "menu.option.console.series_s")], live: false },
     // The size the game draws at: the Series X sizes, or in their place the Series S ones.
     Item { var: X_RES, label: "menu.setting.resolution", values: &[("1440", "2560X1440"), ("1080to1440", "menu.option.series_x_resolution.1080to1440"), ("4k", "3840X2160")], live: false },
@@ -511,6 +512,78 @@ const ITEMS: &[Item] = &[
     Item { var: "PHOENIX_TEXTURE_QUALITY", label: "menu.setting.texture_quality", values: &[("", "menu.option.texture_quality.default"), ("high", "menu.option.texture_quality.high"), ("medium", "menu.option.texture_quality.medium"), ("half", "menu.option.texture_quality.half"), ("low", "menu.option.texture_quality.low")], live: false },
     // The title's own detail settings at load (`phoenix_loader::detail`): LIGHT is the measured set.
     Item { var: "PHOENIX_WORLD_DETAIL", label: "menu.setting.world_detail", values: &[("", "menu.option.world_detail.full"), ("light", "menu.option.world_detail.light")], live: false },
+    // The DETAIL page: the game's own graphics settings, each at its own level
+    // (`phoenix_loader::game_settings`; written by scratchpad gen_detail.py from larp's table).
+    // <game detail rows>
+    Item { var: "PHOENIX_GAME_DIRECTIONAL_SHADOW_QUALITY", label: "menu.game.directional_shadow_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: false },
+    Item { var: "PHOENIX_GAME_LOCAL_SHADOW_QUALITY", label: "menu.game.local_shadow_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: false },
+    Item { var: "PHOENIX_GAME_SHADOW_SOFT_SHADOWS", label: "menu.game.shadow_soft_shadows", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: false },
+    Item { var: "PHOENIX_GAME_DIRECTIONAL_SCREEN_SPACE_SHADOW_QUALITY", label: "menu.game.directional_screen_space_shadow_quality", values: &[("", "menu.option.game.own"), ("0", "0"), ("1", "1"), ("2", "2"), ("3", "3")], live: true },
+    Item { var: "PHOENIX_GAME_SHADOW_GRASS_SHADOWS", label: "menu.game.shadow_grass_shadows", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_SHADOW_LONG_SHADOWS", label: "menu.game.shadow_long_shadows", values: &[("", "menu.option.game.own"), ("0", "menu.value.off"), ("1", "menu.value.on")], live: true },
+    Item { var: "PHOENIX_GAME_SHADOW_PARTICLE_SHADOWS", label: "menu.game.shadow_particle_shadows", values: &[("", "menu.option.game.own"), ("0", "menu.value.off"), ("1", "menu.value.on")], live: true },
+    Item { var: "PHOENIX_GAME_SHADOW_ALPHA_SHADOW_QUALITY", label: "menu.game.shadow_alpha_shadow_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_SHADOW_ALPHA_TINTED_SHADOWS", label: "menu.game.shadow_alpha_tinted_shadows", values: &[("", "menu.option.game.own"), ("0", "menu.value.off"), ("1", "menu.value.on")], live: true },
+    Item { var: "PHOENIX_GAME_WORLD_HEIGHT_SHADOW_QUALITY", label: "menu.game.world_height_shadow_quality", values: &[("", "menu.option.game.own"), ("0", "0"), ("1", "1"), ("2", "2"), ("3", "3")], live: true },
+    Item { var: "PHOENIX_GAME_LIGHTING_QUALITY", label: "menu.game.lighting_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_GLOBAL_ILLUMINATION_QUALITY", label: "menu.game.global_illumination_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: false },
+    Item { var: "PHOENIX_GAME_REFLECTION_QUALITY", label: "menu.game.reflection_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: false },
+    Item { var: "PHOENIX_GAME_MIRROR_QUALITY", label: "menu.game.mirror_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: false },
+    Item { var: "PHOENIX_GAME_SSRO_SAMPLE_COUNT", label: "menu.game.ssro_sample_count", values: &[("", "menu.option.game.own"), ("1", "1"), ("2", "2"), ("4", "4"), ("8", "8")], live: true },
+    Item { var: "PHOENIX_GAME_VOLUMETRICS_QUALITY", label: "menu.game.volumetrics_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_VOLUMETRICS_LIGHTING_QUALITY", label: "menu.game.volumetrics_lighting_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: false },
+    Item { var: "PHOENIX_GAME_VOLUMETRICS_RAYMARCH_RESOLUTION_UNCLAMPED", label: "menu.game.volumetrics_raymarch_resolution_unclamped", values: &[("", "menu.option.game.own"), ("0", "menu.value.off"), ("1", "menu.value.on")], live: false },
+    Item { var: "PHOENIX_GAME_TIMECYCLE_QUALITY", label: "menu.game.timecycle_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_SUBSURFACE_SCATTER_QUALITY", label: "menu.game.subsurface_scatter_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: false },
+    Item { var: "PHOENIX_GAME_ALPHA_TRANSMISSION", label: "menu.game.alpha_transmission", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_LENS_FLARES_SCREEN_RES_DIV_EXPONENT", label: "menu.game.lens_flares_screen_res_div_exponent", values: &[("", "menu.option.game.own"), ("0", "0"), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4")], live: true },
+    Item { var: "PHOENIX_GAME_LOD_SCALE", label: "menu.game.lod_scale", values: &[("", "menu.option.game.own"), ("0.25", "0.25"), ("0.5", "0.5"), ("0.75", "0.75"), ("1", "1"), ("1.5", "1.5"), ("2", "2"), ("4", "4")], live: true },
+    Item { var: "PHOENIX_GAME_SMALL_CULL_THRESHOLD", label: "menu.game.small_cull_threshold", values: &[("", "menu.option.game.own"), ("0", "0"), ("0.5", "0.5"), ("1", "1"), ("2", "2"), ("4", "4")], live: true },
+    Item { var: "PHOENIX_GAME_GRASS_LOD", label: "menu.game.grass_lod", values: &[("", "menu.option.game.own"), ("0.25", "0.25"), ("0.5", "0.5"), ("0.75", "0.75"), ("1", "1"), ("1.5", "1.5"), ("2", "2"), ("4", "4")], live: true },
+    Item { var: "PHOENIX_GAME_VEHICLE_LOD_BIAS", label: "menu.game.vehicle_lod_bias", values: &[("", "menu.option.game.own"), ("-1", "-1"), ("-0.5", "-0.5"), ("0", "0"), ("0.5", "0.5"), ("1", "1")], live: true },
+    Item { var: "PHOENIX_GAME_VEHICLE_HD_COUNT", label: "menu.game.vehicle_hd_count", values: &[("", "menu.option.game.own"), ("0", "0"), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("6", "6"), ("8", "8")], live: true },
+    Item { var: "PHOENIX_GAME_IMPOSTER_QUALITY", label: "menu.game.imposter_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_TREE_QUALITY", label: "menu.game.tree_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_TREE_TESSELLATION_ENABLED", label: "menu.game.tree_tessellation_enabled", values: &[("", "menu.option.game.own"), ("0", "menu.value.off"), ("1", "menu.value.on")], live: true },
+    Item { var: "PHOENIX_GAME_TESSELLATION", label: "menu.game.tessellation", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_POM_QUALITY", label: "menu.game.pom_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_DEEPSURFACE_QUALITY", label: "menu.game.deepsurface_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: false },
+    Item { var: "PHOENIX_GAME_DECAL_QUALITY", label: "menu.game.decal_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_PARTICLE_QUALITY", label: "menu.game.particle_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_FUR_DISPLAY_QUALITY", label: "menu.game.fur_display_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_HAIR_SIMULATION_QUALITY", label: "menu.game.hair_simulation_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_HAIR_GPU_MEMORY_BUDGET", label: "menu.game.hair_gpu_memory_budget", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_VRS_ENABLED", label: "menu.game.vrs_enabled", values: &[("", "menu.option.game.own"), ("0", "menu.value.off"), ("1", "menu.value.on")], live: true },
+    Item { var: "PHOENIX_GAME_MANUAL_MIP_BIAS", label: "menu.game.manual_mip_bias", values: &[("", "menu.option.game.own"), ("-2", "-2"), ("-1", "-1"), ("-0.5", "-0.5"), ("0", "0"), ("0.5", "0.5"), ("1", "1")], live: true },
+    Item { var: "PHOENIX_GAME_TEXTURE_STREAMING_QUALITY", label: "menu.game.texture_streaming_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_MAX_TEX_UPGRADES_PER_FRAME", label: "menu.game.max_tex_upgrades_per_frame", values: &[("", "menu.option.game.own"), ("1", "1"), ("2", "2"), ("5", "5"), ("10", "10"), ("20", "20"), ("40", "40")], live: true },
+    Item { var: "PHOENIX_GAME_DECORATION_RESOLUTION_SHIFT", label: "menu.game.decoration_resolution_shift", values: &[("", "menu.option.game.own"), ("0", "0"), ("1", "1"), ("2", "2"), ("3", "3")], live: false },
+    Item { var: "PHOENIX_GAME_PED_MAX_TEXTURE_QUALITY", label: "menu.game.ped_max_texture_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_PED_PROP_MAX_TEXTURE_QUALITY", label: "menu.game.ped_prop_max_texture_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_VEHICLE_MAX_TEXTURE_QUALITY", label: "menu.game.vehicle_max_texture_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_WEAPON_MAX_TEXTURE_QUALITY", label: "menu.game.weapon_max_texture_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_GLOBAL", label: "menu.game.tex_lod_scale_global", values: &[("", "menu.option.game.own"), ("0.25", "0.25"), ("0.5", "0.5"), ("0.75", "0.75"), ("1", "1"), ("1.5", "1.5"), ("2", "2"), ("4", "4")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_BUILDINGS", label: "menu.game.tex_lod_scale_buildings", values: &[("", "menu.option.game.own"), ("0.25", "0.25"), ("0.5", "0.5"), ("0.75", "0.75"), ("1", "1"), ("1.5", "1.5"), ("2", "2"), ("4", "4")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_OBJECTS", label: "menu.game.tex_lod_scale_objects", values: &[("", "menu.option.game.own"), ("0.25", "0.25"), ("0.5", "0.5"), ("0.75", "0.75"), ("1", "1"), ("1.5", "1.5"), ("2", "2"), ("4", "4")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_HD", label: "menu.game.tex_lod_scale_hd", values: &[("", "menu.option.game.own"), ("0.25", "0.25"), ("0.5", "0.5"), ("0.75", "0.75"), ("1", "1"), ("1.5", "1.5"), ("2", "2"), ("4", "4")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_ORPHAN_HD", label: "menu.game.tex_lod_scale_orphan_hd", values: &[("", "menu.option.game.own"), ("0.25", "0.25"), ("0.5", "0.5"), ("0.75", "0.75"), ("1", "1"), ("1.5", "1.5"), ("2", "2"), ("4", "4")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_LOD", label: "menu.game.tex_lod_scale_lod", values: &[("", "menu.option.game.own"), ("0.5", "0.5"), ("1", "1"), ("1.5", "1.5"), ("2", "2"), ("3", "3"), ("4", "4"), ("8", "8")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_MAT_HIGH", label: "menu.game.tex_lod_scale_mat_high", values: &[("", "menu.option.game.own"), ("0.0625", "0.0625"), ("0.125", "0.125"), ("0.1875", "0.1875"), ("0.25", "0.25"), ("0.375", "0.375"), ("0.5", "0.5"), ("1", "1")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_MAT_MED", label: "menu.game.tex_lod_scale_mat_med", values: &[("", "menu.option.game.own"), ("0.125", "0.125"), ("0.25", "0.25"), ("0.375", "0.375"), ("0.5", "0.5"), ("0.75", "0.75"), ("1", "1"), ("2", "2")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_MAT_LOW", label: "menu.game.tex_lod_scale_mat_low", values: &[("", "menu.option.game.own"), ("0.25", "0.25"), ("0.5", "0.5"), ("0.75", "0.75"), ("1", "1"), ("1.5", "1.5"), ("2", "2"), ("4", "4")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_SLOD1", label: "menu.game.tex_lod_scale_slod1", values: &[("", "menu.option.game.own"), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("6", "6"), ("8", "8"), ("16", "16")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_SLOD2", label: "menu.game.tex_lod_scale_slod2", values: &[("", "menu.option.game.own"), ("2", "2"), ("4", "4"), ("6", "6"), ("8", "8"), ("12", "12"), ("16", "16"), ("32", "32")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_SLOD3", label: "menu.game.tex_lod_scale_slod3", values: &[("", "menu.option.game.own"), ("4", "4"), ("8", "8"), ("12", "12"), ("16", "16"), ("24", "24"), ("32", "32"), ("64", "64")], live: true },
+    Item { var: "PHOENIX_GAME_TEX_LOD_SCALE_SLOD4", label: "menu.game.tex_lod_scale_slod4", values: &[("", "menu.option.game.own"), ("8", "8"), ("16", "16"), ("24", "24"), ("32", "32"), ("48", "48"), ("64", "64"), ("128", "128")], live: true },
+    Item { var: "PHOENIX_GAME_WATER_QUALITY", label: "menu.game.water_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_WATER_LIGHTING_QUALITY", label: "menu.game.water_lighting_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: false },
+    Item { var: "PHOENIX_GAME_WATER_REFLECTION_RES_X", label: "menu.game.water_reflection_res_x", values: &[("", "menu.option.game.own"), ("256", "256"), ("512", "512"), ("1024", "1024"), ("2048", "2048")], live: true },
+    Item { var: "PHOENIX_GAME_WATER_REFLECTION_RES_Y", label: "menu.game.water_reflection_res_y", values: &[("", "menu.option.game.own"), ("128", "128"), ("256", "256"), ("512", "512"), ("1024", "1024")], live: true },
+    Item { var: "PHOENIX_GAME_WATER_REFLECTION_SSR", label: "menu.game.water_reflection_ssr", values: &[("", "menu.option.game.own"), ("0", "menu.value.off"), ("1", "menu.value.on")], live: true },
+    Item { var: "PHOENIX_GAME_WATER_SIMULATION_QUALITY", label: "menu.game.water_simulation_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: false },
+    Item { var: "PHOENIX_GAME_WATER_SURFACE_WAVE_SIM_QUALITY", label: "menu.game.water_surface_wave_sim_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    Item { var: "PHOENIX_GAME_WATER_TESSELLATION_QUALITY", label: "menu.game.water_tessellation_quality", values: &[("", "menu.option.game.own"), ("0", "menu.option.game.low"), ("1", "menu.option.game.medium"), ("2", "menu.option.game.high"), ("3", "menu.option.game.ultra")], live: true },
+    // </game detail rows>
     // Sharpening of the DLSS picture (crate::sharpen); nothing without DLSS.
     Item { var: SHARPEN, label: "menu.setting.sharpen_amount", values: &[("0", "menu.value.off"), ("0.05", "0.05"), ("0.1", "0.1"), ("0.15", "0.15"), ("0.2", "0.2"), ("0.25", "0.25"), ("0.3", "0.3"), ("0.35", "0.35"), ("0.4", "0.4"), ("0.45", "0.45"), ("0.5", "0.5"), ("0.55", "0.55"), ("0.6", "0.6"), ("0.65", "0.65"), ("0.7", "0.7"), ("0.75", "0.75"), ("0.8", "0.8"), ("0.85", "0.85"), ("0.9", "0.9"), ("0.95", "0.95"), ("1", "1.0"), ("1.1", "1.1"), ("1.2", "1.2"), ("1.3", "1.3"), ("1.4", "1.4"), ("1.5", "1.5"), ("1.6", "1.6"), ("1.7", "1.7"), ("1.8", "1.8"), ("1.9", "1.9"), ("2", "menu.option.sharpen_amount.2")], live: true },
     // Off by default; HARDWARE is being measured (crate::hwrt).
@@ -901,6 +974,76 @@ fn about_item(var: &str) -> [&'static str; 3] {
             "menu.setting.texture_no_wait.help.2",
             "menu.setting.texture_no_wait.help.3",
         ],
+        // <game detail help>
+        "PHOENIX_GAME_DIRECTIONAL_SHADOW_QUALITY" => ["menu.game.directional_shadow_quality.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_LOCAL_SHADOW_QUALITY" => ["menu.game.local_shadow_quality.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_SHADOW_SOFT_SHADOWS" => ["menu.game.shadow_soft_shadows.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_DIRECTIONAL_SCREEN_SPACE_SHADOW_QUALITY" => ["menu.game.directional_screen_space_shadow_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_SHADOW_GRASS_SHADOWS" => ["menu.game.shadow_grass_shadows.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_SHADOW_LONG_SHADOWS" => ["menu.game.shadow_long_shadows.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_SHADOW_PARTICLE_SHADOWS" => ["menu.game.shadow_particle_shadows.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_SHADOW_ALPHA_SHADOW_QUALITY" => ["menu.game.shadow_alpha_shadow_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_SHADOW_ALPHA_TINTED_SHADOWS" => ["menu.game.shadow_alpha_tinted_shadows.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_WORLD_HEIGHT_SHADOW_QUALITY" => ["menu.game.world_height_shadow_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_LIGHTING_QUALITY" => ["menu.game.lighting_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_GLOBAL_ILLUMINATION_QUALITY" => ["menu.game.global_illumination_quality.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_REFLECTION_QUALITY" => ["menu.game.reflection_quality.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_MIRROR_QUALITY" => ["menu.game.mirror_quality.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_SSRO_SAMPLE_COUNT" => ["menu.game.ssro_sample_count.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_VOLUMETRICS_QUALITY" => ["menu.game.volumetrics_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_VOLUMETRICS_LIGHTING_QUALITY" => ["menu.game.volumetrics_lighting_quality.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_VOLUMETRICS_RAYMARCH_RESOLUTION_UNCLAMPED" => ["menu.game.volumetrics_raymarch_resolution_unclamped.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_TIMECYCLE_QUALITY" => ["menu.game.timecycle_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_SUBSURFACE_SCATTER_QUALITY" => ["menu.game.subsurface_scatter_quality.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_ALPHA_TRANSMISSION" => ["menu.game.alpha_transmission.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_LENS_FLARES_SCREEN_RES_DIV_EXPONENT" => ["menu.game.lens_flares_screen_res_div_exponent.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_LOD_SCALE" => ["menu.game.lod_scale.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_SMALL_CULL_THRESHOLD" => ["menu.game.small_cull_threshold.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_GRASS_LOD" => ["menu.game.grass_lod.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_VEHICLE_LOD_BIAS" => ["menu.game.vehicle_lod_bias.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_VEHICLE_HD_COUNT" => ["menu.game.vehicle_hd_count.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_IMPOSTER_QUALITY" => ["menu.game.imposter_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TREE_QUALITY" => ["menu.game.tree_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TREE_TESSELLATION_ENABLED" => ["menu.game.tree_tessellation_enabled.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TESSELLATION" => ["menu.game.tessellation.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_POM_QUALITY" => ["menu.game.pom_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_DEEPSURFACE_QUALITY" => ["menu.game.deepsurface_quality.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_DECAL_QUALITY" => ["menu.game.decal_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_PARTICLE_QUALITY" => ["menu.game.particle_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_FUR_DISPLAY_QUALITY" => ["menu.game.fur_display_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_HAIR_SIMULATION_QUALITY" => ["menu.game.hair_simulation_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_HAIR_GPU_MEMORY_BUDGET" => ["menu.game.hair_gpu_memory_budget.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_VRS_ENABLED" => ["menu.game.vrs_enabled.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_MANUAL_MIP_BIAS" => ["menu.game.manual_mip_bias.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEXTURE_STREAMING_QUALITY" => ["menu.game.texture_streaming_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_MAX_TEX_UPGRADES_PER_FRAME" => ["menu.game.max_tex_upgrades_per_frame.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_DECORATION_RESOLUTION_SHIFT" => ["menu.game.decoration_resolution_shift.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_PED_MAX_TEXTURE_QUALITY" => ["menu.game.ped_max_texture_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_PED_PROP_MAX_TEXTURE_QUALITY" => ["menu.game.ped_prop_max_texture_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_VEHICLE_MAX_TEXTURE_QUALITY" => ["menu.game.vehicle_max_texture_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_WEAPON_MAX_TEXTURE_QUALITY" => ["menu.game.weapon_max_texture_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_GLOBAL" => ["menu.game.tex_lod_scale_global.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_BUILDINGS" => ["menu.game.tex_lod_scale_buildings.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_OBJECTS" => ["menu.game.tex_lod_scale_objects.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_HD" => ["menu.game.tex_lod_scale_hd.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_ORPHAN_HD" => ["menu.game.tex_lod_scale_orphan_hd.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_LOD" => ["menu.game.tex_lod_scale_lod.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_MAT_HIGH" => ["menu.game.tex_lod_scale_mat_high.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_MAT_MED" => ["menu.game.tex_lod_scale_mat_med.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_MAT_LOW" => ["menu.game.tex_lod_scale_mat_low.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_SLOD1" => ["menu.game.tex_lod_scale_slod1.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_SLOD2" => ["menu.game.tex_lod_scale_slod2.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_SLOD3" => ["menu.game.tex_lod_scale_slod3.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_TEX_LOD_SCALE_SLOD4" => ["menu.game.tex_lod_scale_slod4.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_WATER_QUALITY" => ["menu.game.water_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_WATER_LIGHTING_QUALITY" => ["menu.game.water_lighting_quality.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_WATER_REFLECTION_RES_X" => ["menu.game.water_reflection_res_x.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_WATER_REFLECTION_RES_Y" => ["menu.game.water_reflection_res_y.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_WATER_REFLECTION_SSR" => ["menu.game.water_reflection_ssr.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_WATER_SIMULATION_QUALITY" => ["menu.game.water_simulation_quality.help", "menu.game.help.start", "menu.game.help.untested"],
+        "PHOENIX_GAME_WATER_SURFACE_WAVE_SIM_QUALITY" => ["menu.game.water_surface_wave_sim_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        "PHOENIX_GAME_WATER_TESSELLATION_QUALITY" => ["menu.game.water_tessellation_quality.help", "menu.game.help.now", "menu.game.help.untested"],
+        // </game detail help>
         "PHOENIX_WORLD_DETAIL" => [
             "menu.setting.world_detail.help.1",
             "menu.setting.world_detail.help.2",
@@ -1649,7 +1792,7 @@ const ABOUT_TOP: f32 = 500.0;
 const BUTTONS_TOP: f32 = 610.0;
 const BUTTON_H: f32 = 38.0;
 /// The sections: one for each page of the PAGE row, in its order.
-const TABS: [&str; 5] = ["menu.tab.picture", "menu.tab.framegen", "menu.tab.lighting", "menu.tab.display", "menu.tab.tools"];
+const TABS: [&str; 6] = ["menu.tab.picture", "menu.tab.detail", "menu.tab.framegen", "menu.tab.lighting", "menu.tab.display", "menu.tab.tools"];
 
 impl Layout {
     fn new(pct: u32) -> Layout {
@@ -2897,6 +3040,10 @@ impl Menu {
             SHARPEN => crate::sharpen::set(value),
             SHARPENER => crate::sharpen::set_sharpener(value),
             MIP_BIAS => crate::mip_bias::set(value),
+            // Handed to the game at its next frame (`phoenix_loader::game_settings`).
+            v if v.starts_with("PHOENIX_GAME_") => {
+                phoenix_core::GAME_SETTINGS_CHANGED.fetch_add(1, Ordering::Release);
+            }
             _ => {}
         }
     }
@@ -5384,15 +5531,15 @@ mod tests {
     fn a_click_on_a_tab_or_q_and_e_turns_the_page() {
         let mut menu = blank_menu();
         let page = ITEMS.iter().position(|i| i.var == PAGE).unwrap();
-        menu.handle_left_click(Some(BoxHit { row: page, step: 0, tab: Some(3) }));
+        menu.handle_left_click(Some(BoxHit { row: page, step: 0, tab: Some(4) }));
         assert_eq!((menu.values[page].as_str(), menu.at), ("display", page));
         menu.turn_page(1);
         assert_eq!(menu.values[page], "tools");
         menu.turn_page(-1);
         menu.turn_page(-1);
         assert_eq!(menu.values[page], "lighting");
-        assert_eq!(menu.tab(), 2);
-        assert_eq!(menu.view().tabs, Some((2, true)));
+        assert_eq!(menu.tab(), 3);
+        assert_eq!(menu.view().tabs, Some((3, true)));
         // A full turn comes back.
         for _ in 0..TABS.len() {
             menu.turn_page(1);

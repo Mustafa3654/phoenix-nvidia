@@ -67,6 +67,24 @@ passes (see LIGHTING) stay at their defaults in every preset.
 | **GPU** | AUTO, then each graphics card in the PC | **AUTO** | Which card runs the game on a PC with more than one. AUTO uses the card the monitor is plugged into, otherwise the one with the most memory. | Pick your fastest card if AUTO picks wrong. |
 | **FRAME RATE CAP** | NONE, 120, 60, 30 (THE GAME) | **NONE** | The most frames per second shown. 30 is what the console runs at. | A cap that your PC can always reach keeps frame pacing even, the card cooler and quieter. It never raises fps. |
 
+### DETAIL
+
+The game's own graphics settings, each on its own: 68 rows in five groups, shadows, light (with fog,
+reflections and skin), distances and objects, textures, and water. Every row starts at **GAME'S OWN**, what
+the game picks by itself, so nothing changes until you pick a level. The help line under a row says what it
+does. Each is a `PHOENIX_GAME_<NAME>` switch, a number (quality levels: 0 low, 1 medium, 2 high, 3 ultra).
+
+- **55 rows change at once**, while you play: what the game does when you change a setting in its own menu.
+- **13 wait for the next start**, because the game rebuilds its screen buffers for them: sun shadows, local
+  shadows, soft shadows, global illumination, reflections, mirrors, volumetric lighting, volumetric full
+  resolution, subsurface scattering, deep surfaces, decoration textures, water lighting, water simulation.
+- **WORLD DETAIL > LIGHT wins** over OBJECT DETAIL DISTANCE, SMALL OBJECT CULL SIZE and VEHICLE DETAIL BIAS.
+- Most rows are not yet measured on our PC: check F3 after a change.
+
+How it works: `crates/phoenix-loader/src/game_settings.rs` puts the values into the game's settings block where
+the game applies it, and hands a change made in F1 to the game's settings manager. The places are larp's
+(github.com/gamingwithhomie/larp, GPL-3.0). `PHOENIX_GAME_DETAIL_HOOK=0` leaves the game's settings alone.
+
 ### LIGHTING
 
 These settings exist because, without ray tracing, the game would leave
