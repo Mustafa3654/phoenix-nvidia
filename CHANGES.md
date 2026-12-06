@@ -12,6 +12,7 @@ All are off unless set. `Play-Phoenix.cmd` sets the ones marked with a star.
 | `PHOENIX_BINDINGS_DRIVING=<file>` * | A second set of keys that counts only while driving. | `phoenix-hle/src/modules/mnk.rs`, `gameinput.rs` |
 | `PHOENIX_WINDOW_TITLE=<text>` * | The name in the game window's border. | `phoenix-gpu/src/host.rs` |
 | `PHOENIX_TEXTURE_SWAP=<folder>` | Shows your own picture in place of a texture, matched by its size and hash. | `phoenix-gpu/src/texture.rs` |
+| `PHOENIX_LOD_SCALE`, `PHOENIX_SMALL_CULL`, `PHOENIX_VEHICLE_LOD_BIAS`, `PHOENIX_SHADOW_CASCADES`, `PHOENIX_LOW_SHADOWS` and more (2026-12-05) | The game's own detail settings at load: how far detailed models are drawn, small objects, vehicles, shadows, fog, trees and grass. F1 > Graphics > World Detail > Light turns on the measured set: 20-28% more FPS on an RTX 5060, detail ending nearer. From [JustCity](https://github.com/JustNowaa/JustCity). | `phoenix-loader/src/detail.rs` |
 | `PHOENIX_AMBIENT_FLOOR=<light>` | A least light everywhere. **Leave it off:** at 3 it made nights and rooms look flat. | `phoenix-gpu/src/ambient.rs` |
 
 With `PHOENIX_BINDINGS_ONLY=1` the mouse's side buttons now press what the key file gives

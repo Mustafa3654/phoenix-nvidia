@@ -70,7 +70,7 @@ Your settings, keys, saves and logs are in `%LOCALAPPDATA%\Phoenix`.
 | F1 | The settings |
 | F2, F3 | Performance panels |
 
-**Not fast enough?** In F1 > Graphics, keep Console Mode on Series S. It made the biggest difference in our tests. What
+**Not fast enough?** In F1 > Graphics, keep Console Mode on Series S, and set World Detail to Light (20-28% more FPS in our test, with less detail far away). It made the biggest difference in our tests. What
 settings cost is explained in [the reference](docs/reference.md#the-f1-menu-every-setting-explained).
 
 ## Default keys

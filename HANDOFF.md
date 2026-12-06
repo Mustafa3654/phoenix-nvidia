@@ -83,6 +83,9 @@ made by frame generation do not count.
 
 Newest first.
 
+- **2026-12-06:** F1 > Graphics > World Detail. LIGHT turns on the game's own lower detail settings at load
+  (`crates/phoenix-loader/src/detail.rs`, from JustCity): 15.7 to 20.1 and 16.4 to 19.6 fps in the same view, draws down by
+  a third. Default FULL. Not yet tested in a long play.
 - **2026-12-04:** First play as Phoenix: 25 minutes, a mission finished, no crash, a normal end. The first start took 7
   minutes.
 - **2026-12-04:** A new F1 menu, F3 panel and shader window in Phoenix's own style. What is shown where is in `page_of`

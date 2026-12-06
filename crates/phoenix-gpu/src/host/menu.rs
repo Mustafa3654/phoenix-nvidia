@@ -204,7 +204,7 @@ const PRELOAD_JOBS: &str = "PHOENIX_PRELOAD_JOBS";
 /// `hidden` row keeps working from the settings file.
 fn page_of(var: &str) -> &'static str {
     match var {
-        PRESET | X_RES | S_RES | S_OUT | CONSOLE | DLSS | RT | SHARPEN | "PHOENIX_TEXTURE_QUALITY" => "picture",
+        PRESET | X_RES | S_RES | S_OUT | CONSOLE | DLSS | RT | SHARPEN | "PHOENIX_TEXTURE_QUALITY" | "PHOENIX_WORLD_DETAIL" => "picture",
         FRAMEGEN | "PHOENIX_MENU_FG_TYPE" | MFG | "PHOENIX_MENU_FPS" | "PHOENIX_VRAM_BUDGET_MB" => "framegen",
         "PHOENIX_AMBIENT" | "PHOENIX_SHADOW_LIFT" | "PHOENIX_AMBIENT_SPECULAR" | "PHOENIX_AMBIENT_AIR" | "PHOENIX_WATER_LIGHT" => "lighting",
         "PHOENIX_FULLSCREEN" | "PHOENIX_HDR" | "PHOENIX_FPS_LINE" | HUD_SIDE | "PHOENIX_PANEL" | "PHOENIX_PANEL_SEE" | "PHOENIX_ADVISOR" | LANGUAGE => "display",
@@ -509,6 +509,8 @@ const ITEMS: &[Item] = &[
     Item { var: "PHOENIX_MENU_DLSS", label: "menu.setting.dlss", values: &[("quality", "menu.option.dlss.quality"), ("balanced", "menu.option.dlss.balanced"), ("performance", "menu.option.dlss.performance"), ("ultraperformance", "menu.option.dlss.ultraperformance"), ("dlaa", "menu.option.dlss.dlaa"), ("off", "menu.value.off")], live: false },
     // Large textures without their top level(s) on the card (crate::resource::quality).
     Item { var: "PHOENIX_TEXTURE_QUALITY", label: "menu.setting.texture_quality", values: &[("", "menu.option.texture_quality.default"), ("high", "menu.option.texture_quality.high"), ("medium", "menu.option.texture_quality.medium"), ("half", "menu.option.texture_quality.half"), ("low", "menu.option.texture_quality.low")], live: false },
+    // The title's own detail settings at load (`phoenix_loader::detail`): LIGHT is the measured set.
+    Item { var: "PHOENIX_WORLD_DETAIL", label: "menu.setting.world_detail", values: &[("", "menu.option.world_detail.full"), ("light", "menu.option.world_detail.light")], live: false },
     // Sharpening of the DLSS picture (crate::sharpen); nothing without DLSS.
     Item { var: SHARPEN, label: "menu.setting.sharpen_amount", values: &[("0", "menu.value.off"), ("0.05", "0.05"), ("0.1", "0.1"), ("0.15", "0.15"), ("0.2", "0.2"), ("0.25", "0.25"), ("0.3", "0.3"), ("0.35", "0.35"), ("0.4", "0.4"), ("0.45", "0.45"), ("0.5", "0.5"), ("0.55", "0.55"), ("0.6", "0.6"), ("0.65", "0.65"), ("0.7", "0.7"), ("0.75", "0.75"), ("0.8", "0.8"), ("0.85", "0.85"), ("0.9", "0.9"), ("0.95", "0.95"), ("1", "1.0"), ("1.1", "1.1"), ("1.2", "1.2"), ("1.3", "1.3"), ("1.4", "1.4"), ("1.5", "1.5"), ("1.6", "1.6"), ("1.7", "1.7"), ("1.8", "1.8"), ("1.9", "1.9"), ("2", "menu.option.sharpen_amount.2")], live: true },
     // Off by default; HARDWARE is being measured (crate::hwrt).
@@ -898,6 +900,11 @@ fn about_item(var: &str) -> [&'static str; 3] {
             "menu.setting.texture_no_wait.help.1",
             "menu.setting.texture_no_wait.help.2",
             "menu.setting.texture_no_wait.help.3",
+        ],
+        "PHOENIX_WORLD_DETAIL" => [
+            "menu.setting.world_detail.help.1",
+            "menu.setting.world_detail.help.2",
+            "menu.setting.world_detail.help.3",
         ],
         "PHOENIX_TEXTURE_QUALITY" => [
             "menu.setting.texture_quality.help.1",
